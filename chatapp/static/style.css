@@ -1,0 +1,489 @@
+/* 赛博朋克风格 CSS */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+    --primary-cyan: #00ffff;
+    --primary-magenta: #ff006f;
+    --primary-purple: #8338ec;
+    --neon-green: #39ff14;
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --text-light: #ffffff;
+    --text-glow: #00ffff;
+    --grid-color: rgba(0, 255, 255, 0.1);
+    --border-glow: rgba(0, 255, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 背景特效 */
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    z-index: -2;
+}
+
+.bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 111, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(131, 56, 236, 0.1) 0%, transparent 50%);
+    animation: particleFloat 15s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+@keyframes particleFloat {
+    0% { opacity: 0.3; transform: translateY(0px) rotate(0deg); }
+    100% { opacity: 0.7; transform: translateY(-20px) rotate(180deg); }
+}
+
+/* 容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 头部 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 2px solid var(--border-glow);
+    box-shadow: 0 2px 20px rgba(0, 255, 255, 0.3);
+    margin-bottom: 30px;
+}
+
+.logo {
+    position: relative;
+}
+
+.logo-text {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px var(--text-glow);
+    animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+.logo-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+    filter: blur(10px);
+    opacity: 0.3;
+    z-index: -1;
+    animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0% { text-shadow: 0 0 30px var(--text-glow); }
+    100% { text-shadow: 0 0 50px var(--text-glow), 0 0 70px var(--primary-cyan); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* 聊天区域 */
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--primary-cyan);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--primary-cyan);
+}
+
+.message {
+    display: flex;
+    margin-bottom: 20px;
+    animation: messageSlide 0.5s ease-out;
+}
+
+@keyframes messageSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, var(--primary-magenta), var(--primary-purple));
+    border: 1px solid var(--primary-magenta);
+}
+
+.bot-message .message-content {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(131, 56, 236, 0.2));
+    border: 1px solid var(--primary-cyan);
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    margin: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 15px 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.message-text {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.message-time {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.transcription {
+    font-style: italic;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border-left: 3px solid var(--neon-green);
+}
+
+/* 输入区域 */
+.input-container {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 5px 30px rgba(0, 255, 255, 0.2);
+}
+
+.text-input-section {
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+}
+
+#textInput {
+    flex: 1;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--border-glow);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#textInput:focus {
+    border-color: var(--primary-cyan);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.9);
+}
+
+#textInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.send-btn, .audio-upload-btn {
+    position: relative;
+    padding: 15px 25px;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+    border: none;
+    border-radius: 10px;
+    color: var(--text-light);
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.send-btn:hover, .audio-upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.send-btn:hover .btn-glow,
+.audio-upload-btn:hover .btn-glow {
+    left: 100%;
+}
+
+.audio-input-section {
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    padding-top: 20px;
+}
+
+.audio-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.audio-upload-btn {
+    align-self: flex-start;
+}
+
+.upload-icon {
+    font-size: 1.2rem;
+}
+
+.audio-info {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    color: var(--primary-cyan);
+}
+
+/* 加载指示器 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-spinner {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--primary-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    top: 10px;
+    left: 10px;
+    border-top-color: var(--primary-magenta);
+    animation-duration: 1.5s;
+    animation-direction: reverse;
+}
+
+.spinner-ring:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    top: 20px;
+    left: 20px;
+    border-top-color: var(--neon-green);
+    animation-duration: 0.8s;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.2rem;
+    color: var(--primary-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 20px var(--primary-cyan); }
+    100% { text-shadow: 0 0 40px var(--primary-cyan), 0 0 60px var(--primary-magenta); }
+}
+
+/* 错误消息 */
+.error-message {
+    background: linear-gradient(135deg, rgba(255, 0, 111, 0.3), rgba(255, 0, 0, 0.3));
+    border: 1px solid var(--primary-magenta);
+    color: #ffcccc;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .logo-text {
+        font-size: 2rem;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .message-content {
+        max-width: 90%;
+    }
+    
+    .chat-messages {
+        max-height: 50vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    .send-btn, .audio-upload-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    #textInput {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+}

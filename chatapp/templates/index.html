@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博朋克聊天机器人</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 背景特效 -->
+        <div class="bg-grid"></div>
+        <div class="bg-particles"></div>
+        
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-text">CYBER BOT</span>
+                <div class="logo-glow"></div>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>ONLINE</span>
+            </div>
+        </header>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <div class="avatar-icon">🤖</div>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">你好！我是赛博朋克聊天机器人。你可以通过文字或上传音频文件与我对话。</div>
+                        <div class="message-time">系统启动</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <!-- 文字输入 -->
+                <div class="text-input-section">
+                    <form id="textForm" class="text-form">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="textInput" 
+                                name="user_text" 
+                                placeholder="输入消息..."
+                                required
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="send-btn">
+                                <span class="btn-text">发送</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 音频输入 -->
+                <div class="audio-input-section">
+                    <div class="audio-controls">
+                        <label for="audioFile" class="audio-upload-btn">
+                            <span class="upload-icon">🎤</span>
+                            <span class="upload-text">上传音频</span>
+                            <div class="btn-glow"></div>
+                        </label>
+                        <input 
+                            type="file" 
+                            id="audioFile" 
+                            accept=".wav,.mp3" 
+                            style="display: none;"
+                        >
+                        <div class="audio-info">
+                            <span>支持 WAV/MP3 格式，最大 4MB，时长不超过 31 秒</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 加载指示器 -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="loading-text">处理中...</div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
